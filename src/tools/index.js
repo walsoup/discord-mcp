@@ -10,6 +10,13 @@ import { eventTools } from './events.js';
 import { mediaTools } from './media.js';
 import { automodWebhookTools } from './automod_webhooks.js';
 import { guildTools } from './guild.js';
+import { forensicTools } from './forensics.js';
+import { defenseTools } from './defense.js';
+import { pollTools } from './polls.js';
+import { forumTools } from './forums.js';
+import { stageTools } from './stage.js';
+import { analyticTools } from './analytics.js';
+import { onboardingTools } from './onboarding.js';
 
 export const allTools = [
   ...dmTools,
@@ -23,7 +30,14 @@ export const allTools = [
   ...eventTools,
   ...mediaTools,
   ...automodWebhookTools,
-  ...guildTools
+  ...guildTools,
+  ...forensicTools,
+  ...defenseTools,
+  ...pollTools,
+  ...forumTools,
+  ...stageTools,
+  ...analyticTools,
+  ...onboardingTools
 ];
 
 export const toolHandlers = new Map();

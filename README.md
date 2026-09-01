@@ -1,15 +1,43 @@
 # Discord MCP Server 🚀
 
-A comprehensive, production-grade **Model Context Protocol (MCP)** Server for Discord. Connects LLMs (Claude, Cursor, OpenCode, Windsurf, Cline) directly to Discord with **62 specialized tools**, **live server resources**, and **built-in prompts**.
+A comprehensive, production-grade **Model Context Protocol (MCP)** Server for Discord. Connects LLMs (Claude, Cursor, OpenCode, Windsurf, Cline) directly to Discord with **82 specialized tools**, **live server resources**, and **built-in prompts**.
 
 ---
 
 ## ⚡ What Can This MCP Server Do?
 
-### 💬 Direct Messages & User Intelligence
+### 🔍 Deep User Intelligence & Forensics
+- **`discord_inspect_user`**: Complete forensic dossier (account creation age, server join age, alt-account risk indicator, badges/public flags, nitro booster tier, permissions calculated across all roles, voice state, highest role, timeout status).
 - **`discord_send_dm`**: Send direct messages (text & rich embeds) to any user by user ID or username.
 - **`discord_get_dm_history`**: Read past DM conversations between the bot and any user.
 - **`discord_get_user`**: Retrieve full user profiles (ID, tag, avatar URL, creation date, bot flag, banner).
+
+### 🚨 Emergency Server Defense & Lockdowns
+- **`discord_lockdown_channel`**: Instantly prevent `@everyone` from sending messages in a channel or entire category during raids or spam waves.
+- **`discord_unlock_channel`**: Lift lockdown and restore channel permissions.
+- **`discord_quarantine_member`**: Apply emergency 28-day timeout and strip all removable roles from compromised accounts.
+- **`discord_bulk_slowmode`**: Update or reset slowmode cooldowns across multiple channels simultaneously.
+
+### 🗳️ Native Discord Interactive Polls
+- **`discord_create_poll`**: Post native Discord interactive polls (2 to 10 choices, custom durations: 1h, 24h, 3d, 1w, and multi-select).
+- **`discord_get_poll_results`**: Live breakdown of vote tallies, percentages, and voters.
+- **`discord_end_poll`**: Immediately finalize and lock a poll.
+
+### 📊 Message Search, Transcripts & Analytics
+- **`discord_search_messages`**: Search messages with keyword, author ID, and attachment filters.
+- **`discord_export_transcript`**: Export clean Markdown or JSON transcript of recent messages (ideal for incident reports or summaries).
+- **`discord_channel_analytics`**: Analyze message velocity, active participants, and top contributors.
+
+### 💡 Forums & Discussions
+- **`discord_create_forum_post`**: Create structured posts/threads in Forum channels with custom tags and starter content.
+- **`discord_list_forum_tags`**: Query configured tags on Forum channels.
+
+### 🎙️ Voice & Live Stage Controls
+- **`discord_get_voice_states`**: List members in voice/stage channels (mute, deafen, streaming status).
+- **`discord_move_voice_member`**: Move members between voice channels or disconnect them.
+- **`discord_start_stage`** / **`discord_end_stage`**: Open and close live Stage Instances with topics.
+- **`discord_set_speaker_status`**: Promote listeners to speakers or mute stage speakers.
+- **`discord_server_mute_voice`** / **`discord_server_deafen_voice`**: Server mute/deafen voice members.
 
 ### 📨 Messages, Chat History & Reactions
 - **`discord_send_message`**: Post formatted messages and rich embeds to text and announcement channels.
@@ -47,13 +75,11 @@ A comprehensive, production-grade **Model Context Protocol (MCP)** Server for Di
 - **`discord_list_threads`**: List active and archived threads with message/member counts.
 - **`discord_edit_thread`**: Lock, archive, or rename threads.
 
-### 🎙️ Voice & Audio State
-- **`discord_get_voice_states`**: List members currently in voice/stage channels (mute, deafen, streaming status).
-- **`discord_move_voice_member`**: Move members between voice channels or disconnect them.
-
-### 🔗 Invites & 📅 Scheduled Events
+### 🔗 Invites, Events & Onboarding
 - **`discord_create_invite`** / **`discord_list_invites`** / **`discord_delete_invite`**: Create and manage server invite links.
 - **`discord_list_scheduled_events`** / **`discord_create_scheduled_event`** / **`discord_delete_scheduled_event`**: Schedule events in voice, stage, or external locations.
+- **`discord_get_onboarding`**: View server onboarding questions and default channels.
+- **`discord_set_vanity_url`**: Set custom vanity invite code.
 
 ### 🎨 Custom Media (Emojis, Stickers, Soundboard)
 - **`discord_list_emojis`** / **`discord_create_emoji`** / **`discord_delete_emoji`**: Manage custom server emojis.
