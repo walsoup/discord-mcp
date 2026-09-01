@@ -1,0 +1,32 @@
+{
+  "name": "discord-mcp",
+  "version": "1.0.0",
+  "description": "Comprehensive Model Context Protocol (MCP) Server for Discord: channels, DMs, moderation, roles, voice, webhooks, threads, automod, events, reactions, and audit logs.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "discord-mcp": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "dev": "node bin/index.js",
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "discord",
+    "ai",
+    "agent",
+    "claude",
+    "cursor",
+    "opencode"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  }
+}
