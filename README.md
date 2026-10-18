@@ -120,6 +120,18 @@ A comprehensive, production-grade **Model Context Protocol (MCP)** Server for Di
 
 ---
 
+### 3. Install
+
+```bash
+git clone https://github.com/walsoup/discord-mcp.git
+cd discord-mcp
+npm install
+```
+
+Pass your bot token and server ID through your MCP client config as shown below, and use the absolute path to your clone in place of `/path/to/discord-mcp`.
+
+---
+
 ## 🔌 Connecting to MCP Clients
 
 ### Claude Desktop (`claude_desktop_config.json`)
@@ -132,7 +144,7 @@ On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
   "mcpServers": {
     "discord": {
       "command": "node",
-      "args": ["C:/Users/walid/work/discord-mcp/bin/index.js"],
+      "args": ["/path/to/discord-mcp/bin/index.js"],
       "env": {
         "DISCORD_BOT_TOKEN": "YOUR_DISCORD_BOT_TOKEN_HERE",
         "DISCORD_GUILD_ID": "YOUR_TARGET_SERVER_ID_HERE"
@@ -149,7 +161,7 @@ On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
   "mcpServers": {
     "discord": {
       "command": "node",
-      "args": ["C:/Users/walid/work/discord-mcp/bin/index.js"],
+      "args": ["/path/to/discord-mcp/bin/index.js"],
       "env": {
         "DISCORD_BOT_TOKEN": "YOUR_DISCORD_BOT_TOKEN_HERE",
         "DISCORD_GUILD_ID": "YOUR_TARGET_SERVER_ID_HERE"
