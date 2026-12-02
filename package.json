@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node bin/index.js",
     "dev": "node bin/index.js",
-    "test": "node test/test.js"
+    "test": "node test/test.js",
+    "demo": "node scripts/fixture-demo.mjs"
   },
   "keywords": [
     "mcp",
