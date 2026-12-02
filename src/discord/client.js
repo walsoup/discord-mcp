@@ -1,4 +1,5 @@
 import { Client, GatewayIntentBits, Partials, Events } from 'discord.js';
+import { isFixtureMode, getFixtureGuild, getFixtureClient } from './fixture.js';
 
 let clientInstance = null;
 let clientReadyPromise = null;
@@ -119,6 +120,10 @@ export function getDiscordClient() {
  * Ensure Discord client is connected and ready.
  */
 export async function ensureReady() {
+  if (isFixtureMode()) {
+    clientInstance = getFixtureClient();
+    return clientInstance;
+  }
   if (!clientInstance) {
     getDiscordClient();
   }
@@ -132,6 +137,13 @@ export async function ensureReady() {
  * Fetch a guild by ID, or fallback to default DISCORD_GUILD_ID.
  */
 export async function getGuild(guildId) {
+  if (isFixtureMode()) {
+    const fixture = getFixtureGuild();
+    if (guildId && guildId !== fixture.id) {
+      throw new Error(`Fixture mode only has guild ${fixture.id}.`);
+    }
+    return fixture;
+  }
   const client = await ensureReady();
   const targetId = guildId || process.env.DISCORD_GUILD_ID;
   if (!targetId) {
